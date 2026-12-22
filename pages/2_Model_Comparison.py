@@ -6,9 +6,7 @@ import plotly.express as px
 from src.database import initialize_database, get_experiments
 
 
-# --------------------------------------------------
-# Page configuration
-# --------------------------------------------------
+# Page config
 
 st.set_page_config(
     page_title="Model Comparison | ML Experiment Studio",
@@ -16,10 +14,7 @@ st.set_page_config(
     layout="wide",
 )
 
-# --------------------------------------------------
-# Styling
-# --------------------------------------------------
-
+# styling
 st.markdown(
     """
     <style>
@@ -59,10 +54,7 @@ st.markdown(
 )
 
 
-# --------------------------------------------------
-# Database
-# --------------------------------------------------
-
+# database
 initialize_database()
 experiments = get_experiments()
 
@@ -96,9 +88,7 @@ if not completed_experiments:
     st.stop()
 
 
-# --------------------------------------------------
-# Experiment selection
-# --------------------------------------------------
+# experiment selection
 
 st.subheader("Select Experiments")
 
@@ -136,10 +126,7 @@ selected_experiments = [
     for experiment_id in selected_ids
 ]
 
-
-# --------------------------------------------------
-# Prepare comparison data
-# --------------------------------------------------
+# comparison data preparation
 
 comparison_data = []
 
@@ -161,9 +148,7 @@ for experiment in selected_experiments:
 comparison_df = pd.DataFrame(comparison_data)
 
 
-# --------------------------------------------------
 # Performance comparison
-# --------------------------------------------------
 
 st.divider()
 st.subheader("Performance Overview")
@@ -230,9 +215,7 @@ else:
     st.info("No performance metrics are available for the selected experiments.")
 
 
-# --------------------------------------------------
-# Best-performing experiment
-# --------------------------------------------------
+# best performing experiment 
 
 st.divider()
 st.subheader("Metric Leaders")
@@ -357,9 +340,7 @@ with time_column:
         st.info("Training time values are not available.")
 
 
-# --------------------------------------------------
 # Detailed comparison table
-# --------------------------------------------------
 
 st.divider()
 st.subheader("Detailed Comparison")
@@ -415,9 +396,7 @@ st.dataframe(
 )
 
 
-# --------------------------------------------------
 # Experiment details
-# --------------------------------------------------
 
 with st.expander("View selected experiment details"):
 
@@ -439,9 +418,7 @@ with st.expander("View selected experiment details"):
         st.divider()
 
 
-# --------------------------------------------------
 # Footer
-# --------------------------------------------------
 
 st.caption(
     "ML Experiment Studio · Model Comparison"

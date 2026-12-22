@@ -4,44 +4,39 @@ import pandas as pd
 import plotly.express as px
 
 from src.database import initialize_database, get_experiments
-
+from src.theme import apply_theme
 
 # --------------------------------------------------
 # PAGE CONFIGURATION
 # --------------------------------------------------
 
-st.set_page_config(
-    page_title="Analytics | ML Experiment Studio",
-    page_icon="📈",
-    layout="wide",
-)
-
+selected_theme, theme = apply_theme()
 
 # --------------------------------------------------
 # STYLING
 # --------------------------------------------------
 
 st.markdown(
-    """
+    f"""
     <style>
-        .block-container {
+        .block-container {{
             padding-top: 2rem;
             padding-bottom: 3rem;
-        }
+        }}
 
-        .page-description {
-            color: #64748b;
+        .page-description {{
+            color: {theme["muted"]};
             font-size: 0.95rem;
             margin-top: -10px;
             margin-bottom: 25px;
-        }
+        }}
 
-        .section-description {
-            color: #64748b;
+        .section-description {{
+            color: {theme["muted"]};
             font-size: 0.88rem;
             margin-top: -10px;
             margin-bottom: 18px;
-        }
+        }}
     </style>
     """,
     unsafe_allow_html=True,
@@ -252,7 +247,7 @@ if not activity_df.empty:
     )
 
     fig_activity.update_layout(
-        template="plotly_white",
+        template=theme["chart_template"],
         hovermode="x unified",
         margin=dict(l=20, r=20, t=60, b=20),
     )
@@ -260,6 +255,7 @@ if not activity_df.empty:
     st.plotly_chart(
         fig_activity,
         use_container_width=True,
+        theme=None,
     )
 
 else:
@@ -297,13 +293,14 @@ with distribution_col1:
     )
 
     fig_models.update_layout(
-        template="plotly_white",
+        template=theme["chart_template"],
         margin=dict(l=20, r=20, t=60, b=20),
     )
 
     st.plotly_chart(
         fig_models,
         use_container_width=True,
+        theme=None,
     )
 
 
@@ -333,13 +330,14 @@ with distribution_col2:
     )
 
     fig_datasets.update_layout(
-        template="plotly_white",
+        template=theme["chart_template"],
         margin=dict(l=20, r=20, t=60, b=20),
     )
 
     st.plotly_chart(
         fig_datasets,
         use_container_width=True,
+        theme=None,
     )
 
 
@@ -410,13 +408,14 @@ if available_metrics:
         )
 
         fig_performance.update_layout(
-            template="plotly_white",
+            template=theme["chart_template"],
             margin=dict(l=20, r=20, t=60, b=20),
         )
 
         st.plotly_chart(
             fig_performance,
             use_container_width=True,
+            theme=None,
         )
 
 else:
@@ -466,13 +465,14 @@ if not efficiency_df.empty:
     )
 
     fig_efficiency.update_layout(
-        template="plotly_white",
+        template=theme["chart_template"],
         margin=dict(l=20, r=20, t=60, b=20),
     )
 
     st.plotly_chart(
         fig_efficiency,
         use_container_width=True,
+        theme=None,
     )
 
 else:
@@ -502,13 +502,14 @@ if not loss_df.empty:
     )
 
     fig_loss.update_layout(
-        template="plotly_white",
+        template=theme["chart_template"],
         margin=dict(l=20, r=20, t=60, b=20),
     )
 
     st.plotly_chart(
         fig_loss,
         use_container_width=True,
+        theme=None,
     )
 
 else:

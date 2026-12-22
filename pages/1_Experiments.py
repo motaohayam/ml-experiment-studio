@@ -1,6 +1,7 @@
 
 import streamlit as st
 import pandas as pd
+from src.theme import apply_theme
 
 from src.database import (
     initialize_database,
@@ -12,11 +13,9 @@ from src.database import (
 
 # page config
 
-st.set_page_config(
-    page_title="Experiments | ML Studio",
-    page_icon="📁",
-    layout="wide"
-)
+
+
+selected_theme, theme = apply_theme()
 
 initialize_database()
 

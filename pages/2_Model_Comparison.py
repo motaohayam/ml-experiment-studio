@@ -3,51 +3,49 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-from src.database import initialize_database, get_experiments
 
+from src.database import initialize_database, get_experiments
+from src.theme import apply_theme
 
 # Page config
 
-st.set_page_config(
-    page_title="Model Comparison | ML Experiment Studio",
-    page_icon="📊",
-    layout="wide",
-)
+selected_theme, theme = apply_theme()
 
-# styling
+# Page-specific styling
+
 st.markdown(
-    """
+    f"""
     <style>
-        .block-container {
+        .block-container {{
             padding-top: 2rem;
             padding-bottom: 3rem;
-        }
+        }}
 
-        .page-description {
-            color: #64748b;
+        .page-description {{
+            color: {theme["muted"]};
             font-size: 0.95rem;
             margin-top: -10px;
             margin-bottom: 25px;
-        }
+        }}
 
-        .comparison-card {
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
+        .comparison-card {{
+            background-color: {theme["surface"]};
+            border: 1px solid {theme["border"]};
             border-radius: 12px;
             padding: 18px;
             margin-bottom: 12px;
-        }
+        }}
 
-        .comparison-label {
-            color: #64748b;
+        .comparison-label {{
+            color: {theme["muted"]};
             font-size: 0.85rem;
-        }
+        }}
 
-        .comparison-value {
-            color: #1e293b;
+        .comparison-value {{
+            color: {theme["text"]};
             font-size: 1.25rem;
             font-weight: 700;
-        }
+        }}
     </style>
     """,
     unsafe_allow_html=True,
@@ -194,7 +192,7 @@ if not performance_df.empty:
     )
 
     fig_performance.update_layout(
-        template="plotly_white",
+        template=theme["chart_template"],
         height=430,
         legend_title_text="Experiments",
         hovermode="x unified",
@@ -209,6 +207,7 @@ if not performance_df.empty:
     st.plotly_chart(
         fig_performance,
         use_container_width=True,
+        theme=None,
     )
 
 else:
@@ -286,7 +285,7 @@ with loss_column:
         )
 
         fig_loss.update_layout(
-            template="plotly_white",
+            template=theme["chart_template"],
             height=350,
             showlegend=False,
             xaxis_title="Experiment",
@@ -297,6 +296,7 @@ with loss_column:
         st.plotly_chart(
             fig_loss,
             use_container_width=True,
+            theme=None,
         )
 
     else:
@@ -323,7 +323,7 @@ with time_column:
         )
 
         fig_time.update_layout(
-            template="plotly_white",
+            template=theme["chart_template"],
             height=350,
             showlegend=False,
             xaxis_title="Experiment",
@@ -334,6 +334,7 @@ with time_column:
         st.plotly_chart(
             fig_time,
             use_container_width=True,
+            theme=None,
         )
 
     else:

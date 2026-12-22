@@ -14,13 +14,17 @@ DATABASE_PATH = DATA_DIR / "experiments.db"
 
 # database connection
 
+
 @contextmanager
 def get_connection() -> Iterator[sqlite3.Connection]:
     """Open a database connection and close it after use."""
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    connection = sqlite3.connect(DATABASE_PATH)
+    connection = sqlite3.connect(
+        DATABASE_PATH,
+        autocommit=False
+    )
     connection.row_factory = sqlite3.Row
 
     try:

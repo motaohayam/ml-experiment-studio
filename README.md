@@ -3,7 +3,7 @@
 
 ### Track. Compare. Understand. Improve.
 
-An interactive machine learning experiment management dashboard built with **Python and Streamlit**. Organize experiments, compare model performance, monitor evaluation metrics, and explore results through interactive visualizations—all in one workspace.
+An interactive machine learning experiment management dashboard built with **Python and Streamlit**. Organize experiments, compare model performance, monitor evaluation metrics, and explore results through interactive visualizations. All in one workspace.
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
@@ -34,11 +34,6 @@ The application uses **SQLite** for persistent storage and provides an interacti
 | 🗄️ **Persistent Storage** | Store experiment records locally using SQLite. |
 | 📊 **Interactive Visualizations** | Explore experiment results through Plotly charts. |
 
-## 🖥️ Application Preview
-
-Screenshots will be added here after capturing the final application interface.
-
-<!-- Add application screenshots here once available. -->
 
 ## 🧰 Tech Stack
 

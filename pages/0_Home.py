@@ -1,4 +1,6 @@
 
+from turtle import color, width
+
 import streamlit as st
 import pandas as pd
 
@@ -63,13 +65,96 @@ st.markdown(
             margin-bottom: 28px;
         }}
 
-        .metric-card {{
-            background: {theme["surface"]};
-            border: 1px solid {theme["border"]};
-            border-radius: 14px;
-            padding: 20px;
-            min-height: 125px;
+            .hero-header {{
+            padding: 12px 0 30px 0;
         }}
+
+        .hero-eyebrow {{
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #5965D8;
+            font-size: 0.72rem;
+            font-weight: 750;
+            letter-spacing: 1.8px;
+            margin-bottom: 17px;
+        }}
+
+        .hero-dot {{
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #5965D8;
+            box-shadow: 0 0 0 4px rgba(89, 101, 216, 0.12);
+        }}
+
+        .hero-title {{
+            color: #17233F;
+            font-size: 2.7rem;
+            line-height: 1.15; 
+            font-weight: 800;
+            letter-spacing: -1.8px;
+        }}
+
+        .hero-subtitle {{
+            color: #7C8498;
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 650px;
+            margin-top: 13px;
+            margin-bottom: 5px;
+        }}
+
+        /* Dark mode compatibility */
+        
+[data-testid="stAppViewContainer"]:has(.hero-header) .hero-title {{
+    color: {theme["text"]};
+}}
+
+[data-testid="stAppViewContainer"]:has(.hero-header) .hero-subtitle {{
+    color: {theme["muted"]};
+}}
+
+
+
+        .metric-card {{
+            position: relative;
+            overflow: hidden;
+            background-color: {theme["surface"]};
+            border: 1px solid {theme["border"]};
+            border-radius: 16px;
+            padding: 22px;
+            min-height: 145px;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease;        
+        }}
+
+        
+.metric-card {{
+    position: relative;
+    overflow: hidden;
+    background: {theme["surface"]};
+    border: 1px solid {theme["border"]};
+    border-radius: 16px;
+    padding: 22px;
+    min-height: 145px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}}
+
+.metric-card::before {{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #5965D8, #A5ACFF);
+}}
+
+.metric-card:hover {{
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(40, 50, 90, 0.07);
+}}
+
 
         .metric-label {{
             color: {theme["card_label"]};
@@ -121,22 +206,31 @@ initialize_database()
 experiments = get_experiments()
 
 
+
 # --------------------------------------------------
 # HEADER
 # --------------------------------------------------
 
 st.markdown(
-    '<div class="main-title">Experiment Overview</div>',
+    """
+    <div class="hero-header">
+        <div class="hero-eyebrow">
+            <span class="hero-dot"></span>
+            EXPERIMENT TRACKING · MODEL EVALUATION
+        </div>
+        <div class="hero-title">
+            Your experiments,<br>
+            <span>at a glance.</span>
+        </div>
+        <div class="hero-subtitle">
+            Track your models, explore performance, and turn
+            experimental results into meaningful insights.
+        </div>
+    </div>
+    """,
     unsafe_allow_html=True,
 )
 
-st.markdown(
-    '<div class="subtitle">'
-    'Your workspace for tracking, analyzing, and comparing '
-    'machine learning experiments.'
-    '</div>',
-    unsafe_allow_html=True,
-)
 
 
 # --------------------------------------------------

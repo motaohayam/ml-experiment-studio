@@ -41,19 +41,48 @@ analytics = st.Page(
     icon="📈",
 )
 
+navigation = st.navigation(
+    [home, experiments, model_comparison, analytics],
+    position="hidden",
+)
+
 # --------------------------------------------------
-# NAVIGATION
+# CUSTOM SIDEBAR
 # --------------------------------------------------
 
-navigation = st.navigation(
-    {
-        "Workspace": [
-            home,
-            experiments,
-            model_comparison,
-            analytics,
-        ]
-    }
-)
+with st.sidebar:
+    st.markdown(
+        """
+        <div class="sidebar-brand">
+            <div class="sidebar-brand-icon">🧪</div>
+            <div>
+                <div class="sidebar-brand-title">
+                    ML Experiment Studio
+                </div>
+                <div class="sidebar-brand-caption">
+                    MACHINE LEARNING WORKSPACE
+                </div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.divider()
+
+    st.caption("NAVIGATION")
+
+    st.page_link(home, label="Home", icon="🏠")
+    st.page_link(experiments, label="Experiments", icon="📁")
+    st.page_link(
+        model_comparison,
+        label="Model Comparison",
+        icon="⚖️",
+    )
+    st.page_link(analytics, label="Analytics", icon="📈")
+
+# --------------------------------------------------
+# RUN SELECTED PAGE
+# --------------------------------------------------
 
 navigation.run()

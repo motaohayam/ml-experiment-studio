@@ -31,6 +31,7 @@ def save_theme_preference():
     st.session_state.app_theme = st.session_state.app_theme_widget
 
 
+
 def apply_theme():
     """Render the shared theme selector and apply application styling."""
 
@@ -38,27 +39,16 @@ def apply_theme():
     if "app_theme" not in st.session_state:
         st.session_state.app_theme = "Light"
 
-    # Restore the selector from the saved preference
     if "app_theme_widget" not in st.session_state:
         st.session_state.app_theme_widget = st.session_state.app_theme
 
+    selected_theme = st.session_state.app_theme
+    theme = THEMES[selected_theme]
+
+    # Compact sidebar branding and appearance controls
     with st.sidebar:
-        st.markdown("## 🧪 ML Studio")
-        st.caption("MACHINE LEARNING WORKSPACE")
 
-        st.divider()
-
-        st.markdown("### Workspace")
-        st.caption("Demo workspace")
-
-        st.divider()
-
-        st.caption("ML Experiment Studio")
-        st.caption("Version 0.1.0")
-
-        st.divider()
-
-        st.markdown("### Appearance")
+        st.markdown("**Appearance**")
 
         st.radio(
             "Choose theme",
@@ -69,9 +59,7 @@ def apply_theme():
             on_change=save_theme_preference,
         )
 
-    selected_theme = st.session_state.app_theme
-    theme = THEMES[selected_theme]
-
+    # Shared application styling
     st.markdown(
         f"""
         <style>
@@ -91,11 +79,78 @@ def apply_theme():
                 border-right: 1px solid {theme["border"]};
             }}
 
-            [data-testid="stSidebar"] * {{
-                color: {theme["text"]};
+            [data-testid="stSidebar"] > div:first-child {{
+                padding-top: 1.5rem;
             }}
 
-            [data-testid="stMarkdownContainer"],
+            /* Navigation */
+            [data-testid="stSidebarNav"] {{
+                padding-bottom: 0.75rem;
+            }}
+
+            [data-testid="stSidebarNav"] a {{
+                border-radius: 9px;
+                margin: 3px 0;
+                transition: background-color 0.2s ease;
+            }}
+
+            [data-testid="stSidebarNav"] a:hover {{
+                background-color: {theme["background"]};
+            }}
+
+            [data-testid="stSidebarNav"] a[aria-current="page"] {{
+                background-color: #E9EDFF;
+                color: #5965D8;
+                font-weight: 650;
+            }}
+
+            /* Branding */
+            .sidebar-brand {{
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 4px;
+            }}
+
+            .sidebar-brand-icon {{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+                background: #E9EDFF;
+                font-size: 21px;
+            }}
+
+            .sidebar-brand-title {{
+                color: {theme["text"]};
+                font-size: 1.05rem;
+                font-weight: 750;
+            }}
+
+            .sidebar-brand-caption {{
+                color: {theme["muted"]};
+                font-size: 0.65rem;
+                letter-spacing: 1px;
+                margin-top: 3px;
+            }}
+
+            .sidebar-separator {{
+                height: 1px;
+                background: {theme["border"]};
+                margin: 12px 0 20px 0;
+            }}
+
+            .sidebar-version {{
+                color: {theme["muted"]};
+                font-size: 0.72rem;
+                margin-top: 22px;
+                padding-top: 12px;
+                border-top: 1px solid {theme["border"]};
+            }}
+
+            [data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
             [data-testid="stWidgetLabel"] {{
                 color: {theme["text"]};
             }}
